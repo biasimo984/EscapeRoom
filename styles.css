@@ -1,0 +1,781 @@
+:root {
+  --bg: #0c2227;
+  --panel: #102a30;
+  --panel-2: #173b43;
+  --border: #2a5963;
+  --text: #fbf7f0;
+  --muted: #b6d1d6;
+  --brass: #e4a948;
+  --brass-bright: #ffd479;
+  --emerald: #34d399;
+  --danger: #fb7185;
+  --shadow: 0 24px 60px rgba(4, 18, 22, 0.62);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: radial-gradient(circle at 30% 0%, #164852 0%, var(--bg) 72%);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.45;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Botões */
+.btn {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text);
+  background: var(--panel-2);
+  transition: transform 0.12s ease, filter 0.15s ease, border-color 0.15s ease;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+.btn:active {
+  transform: translateY(0);
+}
+.btn-brass {
+  background: linear-gradient(135deg, #d48c2a, #f2be59);
+  color: #211404;
+  font-weight: 800;
+  box-shadow: 0 8px 26px rgba(242, 190, 89, 0.3);
+}
+.btn-dark {
+  background: var(--panel-2);
+  border-color: var(--border);
+}
+.btn-lg {
+  padding: 13px 26px;
+  font-size: 1rem;
+}
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 0.84rem;
+}
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--brass-bright);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 4px 8px;
+}
+.link-btn:hover {
+  color: #fef08a;
+}
+
+/* Ecrã Inicial sobre a fotografia colorida da sala */
+.start-screen {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+}
+.start-backdrop {
+  position: fixed;
+  inset: 0;
+  background: url("assets/room-bg.jpg") center / cover no-repeat;
+  filter: blur(4px) brightness(0.55) saturate(1.08);
+  transform: scale(1.04);
+  z-index: 0;
+}
+.start-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 660px;
+  background: rgba(13, 36, 42, 0.9);
+  border: 1px solid rgba(228, 169, 72, 0.48);
+  border-radius: 20px;
+  padding: 34px 36px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+.event-pill {
+  display: inline-block;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(228, 169, 72, 0.16);
+  border: 1px solid rgba(228, 169, 72, 0.55);
+  color: var(--brass-bright);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.start-card h1 {
+  margin: 0 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75rem, 3vw, 2.3rem);
+  color: #fffaf0;
+}
+.start-subtitle {
+  margin: 0 0 22px;
+  color: #dfecee;
+  font-size: 0.99rem;
+}
+.team-row {
+  margin-bottom: 22px;
+}
+.team-row label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.team-row input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #0a1b1f;
+  color: var(--text);
+  font-size: 1rem;
+}
+.team-row input:focus {
+  outline: 2px solid var(--brass);
+  border-color: transparent;
+}
+.start-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.teacher-bar {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(228, 169, 72, 0.24);
+  text-align: center;
+}
+
+/* HUD Superior */
+.game-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 18px;
+  background: rgba(13, 36, 42, 0.95);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+.hud-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hud-crest {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #d48c2a, #f2be59);
+  color: #211404;
+  font-family: Georgia, serif;
+  font-weight: 900;
+  font-size: 1.25rem;
+}
+.hud-left strong {
+  display: block;
+  font-size: 0.94rem;
+}
+.hud-sub {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+.hud-inventory {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.inv-slot {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+.inv-slot:hover {
+  border-color: var(--brass);
+  transform: translateY(-1px);
+}
+.inv-slot.unlocked {
+  border-color: rgba(52, 211, 153, 0.65);
+  background: rgba(16, 185, 129, 0.18);
+}
+.inv-name {
+  font-weight: 700;
+}
+.inv-state {
+  font-family: "Consolas", monospace;
+  font-weight: 700;
+  color: var(--brass-bright);
+}
+.inv-slot.unlocked .inv-state {
+  color: #a7f3d0;
+}
+.hud-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.timer-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 9px;
+  background: #0a1b1f;
+  border: 1px solid var(--border);
+  font-family: "Consolas", monospace;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.btn-hud {
+  padding: 7px 11px;
+  font-size: 0.82rem;
+  background: var(--panel-2);
+  border-color: var(--border);
+}
+.btn-danger-soft {
+  border-color: rgba(251, 113, 133, 0.45);
+  color: #fecdd3;
+}
+
+/* Palco Realista da Sala */
+.room-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 18px 18px;
+  gap: 12px;
+}
+.room-frame {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid #2a5963;
+  box-shadow: var(--shadow);
+  background: #0e2429;
+}
+.room-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+}
+
+/* Caixas Escondidas na Sala */
+.hidden-box {
+  position: absolute;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease, opacity 0.2s ease;
+  z-index: 5;
+}
+.hidden-box:focus-visible {
+  outline: 2px solid var(--brass-bright);
+  border-radius: 6px;
+}
+.hidden-box:hover {
+  transform: scale(1.22) skewY(0deg);
+  filter: drop-shadow(0 0 8px rgba(255, 212, 121, 0.75)) brightness(1.25) !important;
+  opacity: 1 !important;
+  z-index: 8;
+}
+
+.box-shadow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -6%;
+  height: 20%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55) 0%, transparent 72%);
+  pointer-events: none;
+}
+.box-visual {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.box-visual svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Posições discretas e integradas na perspetiva de room-bg.jpg */
+/* 1. Canto escuro da prateleira inferior da estante ao fundo */
+.box-pos-1 {
+  left: 5.4%;
+  top: 18.5%;
+  width: 3.0%;
+  height: 4.4%;
+  transform: skewY(2deg);
+  filter: brightness(0.45) contrast(1.06);
+}
+/* 2. Canto interior sombrio por baixo da secretária central */
+.box-pos-2 {
+  left: 41.2%;
+  top: 80.4%;
+  width: 2.5%;
+  height: 3.7%;
+  transform: rotate(-0.5deg);
+  filter: brightness(0.35) contrast(1.06);
+}
+/* 3. Dentro do armário de vidro, na prateleira do meio atrás do vidro */
+.box-pos-3 {
+  left: 82.2%;
+  top: 81.3%;
+  width: 2.0%;
+  height: 3.4%;
+  transform: skewY(10deg);
+  filter: brightness(0.54) saturate(0.85);
+}
+
+/* Zona clicável realista da Porta à direita */
+.door-hotspot {
+  position: absolute;
+  left: 86.2%;
+  top: 11.8%;
+  width: 13.4%;
+  height: 83.2%;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  z-index: 4;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.door-hotspot:hover,
+.door-hotspot:focus-visible {
+  border-color: rgba(255, 212, 121, 0.7);
+  background: rgba(255, 212, 121, 0.08);
+  box-shadow: inset 0 0 28px rgba(255, 212, 121, 0.2);
+  outline: none;
+}
+.door-lock-glint {
+  position: absolute;
+  left: 56%;
+  top: 56%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 212, 121, 0.78) 0%, transparent 70%);
+  opacity: 0.45;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.door-hotspot:hover .door-lock-glint {
+  opacity: 1;
+}
+
+/* Bandeja inferior de papéis encontrados */
+.notes-tray {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: rgba(16, 42, 48, 0.94);
+  border: 1px solid var(--border);
+}
+.notes-tray-prompt {
+  font-size: 0.92rem;
+  color: #e4f1f3;
+}
+.papers-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.paper-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: var(--panel-2);
+  border: 1px dashed #3a7582;
+  font-size: 0.84rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+.paper-chip.found {
+  background: url("assets/paper-note.jpg") center / cover no-repeat;
+  border: 1px solid #b49a74;
+  color: #24190e;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+.paper-chip-letter {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: #1f140a;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 20, 24, 0.8);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 50;
+}
+.modal-card {
+  width: 100%;
+  max-width: 580px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #13353d 0%, #0d2429 100%);
+  border: 1px solid #356e7a;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 20px;
+  background: rgba(9, 25, 29, 0.9);
+  border-bottom: 1px solid var(--border);
+}
+.modal-kicker {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brass-bright);
+}
+.modal-header h2 {
+  margin: 2px 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.28rem;
+}
+.modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  cursor: pointer;
+}
+.modal-body {
+  padding: 20px 22px 24px;
+  overflow-y: auto;
+}
+
+/* Fechadura Realista de Latão / Madeira */
+.lockbox-panel {
+  background: radial-gradient(circle at top, #1b4650 0%, #0f2930 100%);
+  border: 2px solid #3b7480;
+  border-radius: 14px;
+  padding: 20px 18px;
+  text-align: center;
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.38);
+}
+.brass-plaque {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #f2c873 0%, #bd822c 100%);
+  color: #211508;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 900;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  border: 1px solid #fde68a;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  margin-bottom: 10px;
+}
+.lock-instruction {
+  margin: 0 0 14px;
+  color: #dfecee;
+  font-size: 0.92rem;
+}
+
+/* Rodas de combinação de latão */
+.tumblers-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.tumbler {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.tumbler-step {
+  width: 54px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid #3c7785;
+  background: #13353d;
+  color: var(--brass-bright);
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.tumbler-step:hover {
+  background: #1b4b56;
+}
+.tumbler-wheel {
+  width: 54px;
+  height: 64px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #3c3229 0%, #e5d8c5 20%, #fffaf2 50%, #d4c4ac 80%, #3a3027 100%);
+  color: #1c1308;
+  border: 2px solid #d4963a;
+  display: grid;
+  place-items: center;
+  font-family: "Consolas", monospace;
+  font-size: 2rem;
+  font-weight: 900;
+  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.42);
+}
+
+.quick-numpad {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  max-width: 280px;
+  margin: 0 auto 14px;
+}
+.num-mini {
+  width: 46px;
+  height: 36px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: #143740;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.96rem;
+  cursor: pointer;
+}
+.num-mini:hover {
+  background: #1d4d59;
+  border-color: var(--brass);
+}
+
+.feedback-line {
+  min-height: 22px;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.feedback-line.err {
+  color: var(--danger);
+}
+.feedback-line.ok {
+  color: var(--emerald);
+}
+
+@keyframes shakeBox {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-4px); }
+}
+.shake {
+  animation: shakeBox 0.32s ease;
+}
+
+/* Pedaço de papel com a letra revelado dentro da caixa aberta */
+.opened-box-reveal {
+  text-align: center;
+}
+.paper-scrap-card {
+  position: relative;
+  max-width: 390px;
+  aspect-ratio: 4 / 3;
+  margin: 12px auto 14px;
+  background: url("assets/paper-note.jpg") center / cover no-repeat;
+  border-radius: 8px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.paper-scrap-caption {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.85rem;
+  color: #5c4936;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.paper-scrap-letter {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(4rem, 10vw, 5.4rem);
+  font-weight: 900;
+  color: #1f140b;
+  line-height: 1;
+  transform: rotate(-2.5deg);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.14);
+}
+
+/* Configuração do Professor */
+.cfg-grid {
+  display: grid;
+  gap: 12px;
+}
+.cfg-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.9fr;
+  gap: 10px;
+  align-items: end;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #0c2227;
+  border: 1px solid var(--border);
+}
+.cfg-row.door-cfg {
+  grid-template-columns: 1.2fr 1fr;
+}
+.cfg-row label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.cfg-row input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #08171b;
+  color: var(--text);
+  font-family: "Consolas", monospace;
+  font-size: 0.98rem;
+}
+.cfg-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.9rem;
+  color: #dfecee;
+  margin: 4px 0;
+}
+.cfg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Vitória */
+.victory-box {
+  text-align: center;
+  padding: 14px 10px;
+}
+.victory-box h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.65rem;
+  margin: 8px 0;
+  color: var(--brass-bright);
+}
+.victory-letters {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0;
+}
+.victory-scrap {
+  width: 78px;
+  height: 62px;
+  background: url("assets/paper-note.jpg") center / cover no-repeat;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-family: Georgia, serif;
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: #1f140b;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 80;
+}
+
+@media (max-width: 700px) {
+  .start-card {
+    padding: 24px 18px;
+  }
+  .cfg-row {
+    grid-template-columns: 1fr;
+  }
+  .tumbler-wheel,
+  .tumbler-step {
+    width: 46px;
+  }
+}
