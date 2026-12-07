@@ -32,7 +32,7 @@ window.ESCAPE_CONFIG = {
   door: {
     id: "door",
     label: "Porta de Saída",
-    digits: 2,
-    code: "90"
+    digits: 4,
+    code: "3412"
   }
 };
