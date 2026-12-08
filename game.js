@@ -78,7 +78,7 @@
       });
     }
     if (raw && raw.door) {
-      const doorCodeOk = typeof raw.door.code === "string" && /^\d{4}$/.test(raw.door.code);
+      const doorCodeOk = typeof raw.door.code === "string" && /^\d{5}$/.test(raw.door.code);
       if (doorCodeOk) base.door.code = raw.door.code;
     }
     return base;
@@ -261,7 +261,7 @@
     const doorState = document.getElementById("inv-state-door");
     if (doorSlot && doorState) {
       doorSlot.classList.toggle("unlocked", state.unlocked.door);
-      doorState.textContent = state.unlocked.door ? "🔓 Aberta!" : "🔒 4 dígitos";
+      doorState.textContent = state.unlocked.door ? "🔓 Aberta!" : "🔒 5 dígitos";
     }
 
     papersStrip.innerHTML = cfg.boxes
@@ -288,7 +288,7 @@
       trayPrompt.innerHTML = "<strong>Parabéns!</strong> Abriram todas as caixas e destrancaram a Porta de Saída.";
     } else if (foundCount === 3) {
       trayPrompt.innerHTML =
-        "Já tens os <strong>3 pedaços de papel</strong>! Clica na <strong>Porta de Saída</strong> (à direita) e insere o código final de 4 dígitos.";
+        "Já tens os <strong>3 pedaços de papel</strong>! Clica na <strong>Porta de Saída</strong> (à direita) e insere o código final de 5 dígitos.";
     } else {
       trayPrompt.innerHTML =
         "<strong>Encontra 3 caixas</strong> na sala para inserires os códigos. Papéis encontrados: <strong>" +
@@ -461,7 +461,7 @@
   }
 
   // =====================================================================
-  // PORTA DE SAÍDA (4 algarismos)
+  // PORTA DE SAÍDA (5 algarismos)
   // =====================================================================
   function openDoorModal() {
     if (state.unlocked.door) {
@@ -477,7 +477,7 @@
         "A Porta Está Trancada",
         `
           <div class="lockbox-panel">
-            <div class="brass-plaque">Porta Final • 4 algarismos</div>
+            <div class="brass-plaque">Porta Final • 5 algarismos</div>
             <p class="lock-instruction" style="margin-top:8px;">
               Ainda não abriste todas as caixas escondidas na sala!<br>
               Faltam: ${list}.
@@ -499,7 +499,7 @@
 
     openModal(
       "Saída da Sala",
-      "Porta Final (4 algarismos)",
+      "Porta Final (5 algarismos)",
       `<div class="lockbox-panel" id="door-lock-panel"></div>`
     );
 
@@ -508,8 +508,8 @@
       subtitle:
         "Papéis encontrados → " +
         lettersSummary +
-        "<br><br>Insere o código final de <strong>4 algarismos</strong> para abrir a porta:",
-      digits: 4,
+        "<br><br>Insere o código final de <strong>5 algarismos</strong> para abrir a porta:",
+      digits: 5,
       expectedCode: cfg.door.code,
       buttonLabel: "Destrancar Porta",
       onSuccess: () => {
@@ -761,8 +761,8 @@
           <div class="cfg-row door-cfg">
             <div><strong>Porta de Saída</strong><br><span style="font-size:0.8rem;color:#b6d1d6;">Código final da sala</span></div>
             <div>
-              <label for="cfg-cdoor">Código (4 dígitos)</label>
-              <input id="cfg-cdoor" type="text" maxlength="4" pattern="\\d{4}" required value="${escapeHtml(cfg.door.code)}">
+              <label for="cfg-cdoor">Código (5 dígitos)</label>
+              <input id="cfg-cdoor" type="text" maxlength="5" pattern="\\d{5}" required value="${escapeHtml(cfg.door.code)}">
             </div>
           </div>
 
@@ -794,8 +794,8 @@
       const cdoor = document.getElementById("cfg-cdoor").value.trim();
       const reqAll = document.getElementById("cfg-req-all").checked;
 
-      if (!/^\d{2}$/.test(c1) || !/^\d{2}$/.test(c2) || !/^\d{4}$/.test(c3) || !/^\d{4}$/.test(cdoor)) {
-        return { error: "Verifica os dígitos: Caixa 1 (2), Caixa 2 (2), Caixa 3 (4) e Porta (4)." };
+      if (!/^\d{2}$/.test(c1) || !/^\d{2}$/.test(c2) || !/^\d{4}$/.test(c3) || !/^\d{5}$/.test(cdoor)) {
+        return { error: "Verifica os dígitos: Caixa 1 (2), Caixa 2 (2), Caixa 3 (4) e Porta (5)." };
       }
       if (!l1 || !l2 || !l3) {
         return { error: "Escreve a letra que aparece dentro de cada uma das 3 caixas." };
@@ -808,7 +808,7 @@
             { id: "box2", label: "Caixa 2", digits: 2, code: c2, letter: l2 },
             { id: "box3", label: "Caixa 3", digits: 4, code: c3, letter: l3 }
           ],
-          door: { id: "door", label: "Porta de Saída", digits: 4, code: cdoor }
+          door: { id: "door", label: "Porta de Saída", digits: 5, code: cdoor }
         }
       };
     }

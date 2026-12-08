@@ -4,7 +4,7 @@ Sala interativa e colorida com temática de Matemática: **Encontra 3 caixas** (
 
 ## Ficheiros
 - `index.html` — Aplicação principal (abre diretamente em qualquer navegador, sem instalação).
-- `config.js` — Ficheiro com o código de acesso do professor (`143`), os códigos padrão (`2`, `2`, `4` e `4` dígitos) e as 3 letras reveladas dentro das caixas.
+- `config.js` — Ficheiro com o código de acesso do professor (`143`), os códigos padrão (`2`, `2`, `4` e `5` dígitos) e as 3 letras reveladas dentro das caixas.
 - `styles.css` / `game.js` — Sala realista colorida, fechaduras de latão, papéis revelados e painel de configuração do professor.
 - `assets/room-bg.jpg` & `assets/paper-note.jpg` — Arte realista colorida da sala matemática e textura de papel rasgado.
 
@@ -14,6 +14,6 @@ Sala interativa e colorida com temática de Matemática: **Encontra 3 caixas** (
    - **Caixa 1** (2 dígitos) + letra no papel
    - **Caixa 2** (2 dígitos) + letra no papel
    - **Caixa 3** (4 dígitos) + letra no papel
-   - **Porta de Saída** (4 dígitos)
+   - **Porta de Saída** (5 dígitos)
 3. Clica em **Guardar Configuração** (ou em **Copiar Link com Códigos** para abrir nos computadores dos alunos já com esses códigos).
 4. Em alternativa, edita diretamente os valores em `config.js`.

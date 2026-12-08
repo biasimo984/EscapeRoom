@@ -25,7 +25,7 @@ window.ESCAPE_CONFIG = {
       id: "box3",
       label: "Caixa 3",
       digits: 4,
-      code: "5678",
+      code: "2391",
       letter: "T"
     }
   ],
